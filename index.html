@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- ✅ Mobile scaling -->
+  <title>For My Cuteee</title>
+  <style>
+    body {
+      background: #ffe6f2;
+      color: #ff1493;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;  /* ✅ Center vertically */
+      align-items: center;      /* ✅ Center horizontally */
+      text-align: center;
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 28px; /* ✅ Bigger */
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px white;
+    }
+
+    p {
+      font-size: 20px;
+      margin: 15px 0;
+    }
+
+    button {
+      margin: 10px;
+      padding: 15px 30px;
+      font-size: 20px; /* ✅ Bigger buttons */
+      border: none;
+      border-radius: 25px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0px 4px 10px rgba(255,0,100,0.4);
+    }
+    button:hover {
+      background: #ff1493;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h2 id="msg1">🌸 Welcome cuteee, I am waiting for u only 💖</h2>
+
+  <div id="step2" class="hidden">
+    <p>✨ Want to know the truth? ✨</p>
+    <button onclick="showTruth()">A. Yes</button>
+    <button onclick="showTruth()">B. A</button>
+  </div>
+
+  <div id="step3" class="hidden">
+    <p>💫 Ok cutee, ur going to know the universal truth 💫</p>
+  </div>
+
+  <div id="step4" class="hidden">
+    <p>🌷 Ladies, gentlemen and my lovely gullu…</p>
+    <p>Now you are going to know the name of the universe’s...</p>
+
+    <div id="specialities"></div>
+
+    <p id="girlName" class="girl-name hidden">💖 Avika Pandey 💖</p>
+  </div>
+
+  <div id="step5" class="hidden">
+    <div class="scrolling">
+      <span>I love u n/0 and n€R❤️ and till my last breath • I love u n/0 and n€R❤️ and till my last breath • </span>
+    </div>
+  </div>
+
+  <!-- Background Song -->
+  <audio id="bgSong" autoplay loop>
+    <source src="yoursong.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("step2").classList.remove("hidden");
+    }, 2000);
+
+    function showTruth() {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+
+      setTimeout(() => {
+        document.getElementById("step3").classList.add("hidden");
+        document.getElementById("step4").classList.remove("hidden");
+
+        // Pop specialities one by one
+        let traits = [
+          "🌸 Most prettiest",
+          "🌸 Most gorgeous",
+          "🌸 Most talented",
+          "🌸 Most beautiful",
+          "🌸 Most kind hearted",
+          "🌸 Most cutessttttt",
+          "🌸 Most cuteeeest kid",
+          "🌸 Most sweetest",
+          "🌸 Most caring",
+          "🌸 Most loveliest person"
+        ];
+
+        let container = document.getElementById("specialities");
+        let i = 0;
+        let interval = setInterval(() => {
+          if(i < traits.length) {
+            let p = document.createElement("p");
+            p.className = "speciality";
+            p.style.animationDelay = "0s";
+            p.innerText = traits[i];
+            container.appendChild(p);
+            i++;
+          } else {
+            clearInterval(interval);
+
+            // Show girl name after last speciality
+            setTimeout(() => {
+              let nameEl = document.getElementById("girlName");
+              nameEl.classList.remove("hidden");
+
+              // Show scrolling love line after name
+              setTimeout(() => {
+                document.getElementById("step5").classList.remove("hidden");
+              }, 2000);
+
+            }, 1500);
+          }
+        }, 1000);
+
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
